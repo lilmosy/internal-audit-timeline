@@ -1,0 +1,18 @@
+{
+ "agencies.csv": {
+  "sha256": "f511909802a10220755f9f80e2f10821e108a0fff6158c0f502147e7ee772244",
+  "origin": "data/raw/agencies.csv"
+ },
+ "collections.csv": {
+  "sha256": "491ab13d18619a782267b13bb86fbcfc232cdcb098ade701e49f663f4e3f506f",
+  "origin": "data/raw/collections.csv"
+ },
+ "rebates.csv": {
+  "sha256": "02af5db15676178536c639f16bf0c4dc649379e3a7bfb814396d5294e6fd4560",
+  "origin": "data/raw/rebates.csv"
+ },
+ "receivables.csv": {
+  "sha256": "b885b0c308c1ecc6070f1bf7f3e7410e4a7327823c5b33ee486b8ab06a6eb763",
+  "origin": "data/raw/receivables.csv"
+ }
+}
