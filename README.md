@@ -1,24 +1,13 @@
-<p align="center"><a href="https://lilmosy.github.io/internal-audit-timeline/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-audit-dark.svg"><img src="assets/card-audit-light.svg" width="640" alt="지난 지급 21건을 그때 알 수 있던 것으로 다시 나눠, 15건만 내부감사로 보낸다"></picture></a></p>
+# 판매장려금 지급 내부통제 자동화
 
-<h1 align="center">판매장려금 지급 내부통제 자동화</h1>
+대리점 판매장려금이 승인 한도를 넘는지 지급 전에 점검하고, 이미 나간 지급은 그때 회사가 알 수 있었는지에 따라 다시 판정하는 내부통제 시스템입니다.
 
-<p align="center"><em>한도 초과는 지급 전에 찾고, 지난 지급은 그때 알 수 있었는지로 다시 판정합니다</em></p>
+**[데모](https://lilmosy.github.io/internal-audit-timeline/)** · [로컬 실행](#실행) · [구조](#구조) · [한계](#한계)
 
 <p align="center">
-  <a href="https://lilmosy.github.io/internal-audit-timeline/"><img src="assets/btn-demo.svg" height="30" alt="데모 열기"></a>&nbsp;
-  <a href="#실행"><img src="assets/btn-run.svg" height="30" alt="로컬 실행"></a>
+  <img src="assets/past.jpg" width="820" alt="과거 지급 재검토 화면">
+  <br><sub>지난 지급 재검토 화면. 데모는 설치 없이 브라우저에서 같은 판정 엔진을 실행합니다(처음 열 때 10초 정도).</sub>
 </p>
-
-<p align="center"><sub>설치 없이 브라우저에서 같은 판정 엔진이 실행됩니다. 처음 열 때 10초 정도 걸립니다.</sub></p>
-
-| 항목 | 내용 |
-| --- | --- |
-| 기간 | 2026.11 – 2026.12 |
-| 구분 | 2026 AX 인재전쟁 해커톤 과제(삼일PwC 출제), 참가자 2,916명 중 상위 10% |
-| 역할 | 개인 프로젝트 — 기획·구현 전담 |
-| 성과 | 가상 지급 240건(6개월) 중 한도 초과 26건 모두 식별 · 지난 지급의 내부감사 대상 21건 → 15건 |
-
----
 
 ## 개요
 
@@ -28,6 +17,15 @@
 
 - 지금의 관계로 모두 다시 보면, 회사가 알 수 없었던 지급까지 놓친 것이 되어 감사에 쌓입니다.
 - 지난 일이라고 덮으면, 정말 놓친 지급을 넘깁니다.
+
+## 프로젝트 정보
+
+| 항목 | 내용 |
+| --- | --- |
+| 기간 | 2026.11 – 2026.12 |
+| 수상 | 2026 AX 인재전쟁 해커톤 과제(삼일PwC 출제), 참가자 2,916명 중 상위 10% |
+| 역할 | 개인 프로젝트 — 기획·구현 전담 |
+| 결과 | 가상 지급 240건(6개월) 중 한도 초과 26건 모두 식별 · 지난 지급의 내부감사 대상 21건 → 15건 |
 
 ## 판정 기준
 
@@ -53,8 +51,6 @@
 | 날짜를 보지 않으면 | 21 | | |
 | 새 입금이 들어온 뒤 | 15 | 6 | |
 | 소명을 반영한 뒤 | 15 | | 6 |
-
-![과거 지급 재검토 화면](assets/past.jpg)
 
 정상, 조건 변경, 정보 부족·거절 시나리오 15개는 아래 [실행](#실행)대로 로컬에서 띄운 뒤 **역할 바꾸기 → 시연 운영자 → 시연과 재현**에서 눌러 재현할 수 있습니다. 온라인 데모는 부서별 업무 화면만 보여 줍니다.
 
@@ -88,22 +84,21 @@ python tools/build_demo.py       # docs/ 데모 다시 만들기
 
 ## 구조
 
-```text
-src/
-  ledger.py      값마다 사실 시점과 인지 시점을 적는 기록표
-  group.py       일치 → 연결(2개 이상) → 그룹(이어진 것끼리)
-  judge.py       과거 지급을 네 갈래로
-  workflow.py    사건을 처음부터 다시 돌려 상태와 이력 계산
-  view.py        화면에 보낼 값
-  extra.py       확인 요청, 미수금, 가정을 바꿨을 때의 영향
-  scenarios.py   재현 시나리오 15개
-  ai.py          AI 두 곳과 실패했을 때의 대체 응답
-  api.py         서버와 데모가 같이 쓰는 입구
-server.py        로컬 웹 서버 (FastAPI)
-ui/              화면
-docs/            브라우저 데모 (같은 엔진을 Pyodide로 실행)
-tests/           판정, 예외, 서버 요청, 시나리오 테스트
-```
+| 경로 | 내용 |
+| --- | --- |
+| [`src/ledger.py`](src/ledger.py) | 값마다 사실 시점과 인지 시점을 적는 기록표 |
+| [`src/group.py`](src/group.py) | 일치 → 연결(2개 이상) → 그룹(이어진 것끼리) |
+| [`src/judge.py`](src/judge.py) | 과거 지급을 네 갈래로 판정 |
+| [`src/workflow.py`](src/workflow.py) | 사건을 처음부터 다시 돌려 상태와 이력 계산 |
+| [`src/view.py`](src/view.py) | 화면에 보낼 값 |
+| [`src/extra.py`](src/extra.py) | 확인 요청, 미수금, 가정을 바꿨을 때의 영향 |
+| [`src/scenarios.py`](src/scenarios.py) | 재현 시나리오 15개 |
+| [`src/ai.py`](src/ai.py) | AI 두 곳과 실패했을 때의 대체 응답 |
+| [`src/api.py`](src/api.py) | 서버와 데모가 같이 쓰는 입구 |
+| [`server.py`](server.py) | 로컬 웹 서버 (FastAPI) |
+| [`ui/`](ui) | 화면 |
+| [`docs/`](docs) | 브라우저 데모 (같은 엔진을 Pyodide로 실행) |
+| [`tests/`](tests) | 판정, 예외, 서버 요청, 시나리오 테스트 |
 
 상태를 저장하지 않고 **사건만 쌓은 뒤 처음부터 다시 계산**합니다. 그래서 정보가 하나 바뀌면 이번 회차와 과거 지급이 같은 규칙으로 함께 다시 판정됩니다.
 
