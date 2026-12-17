@@ -1,8 +1,15 @@
-# 판매장려금 지급 내부통제 자동화
+<p align="center"><a href="https://lilmosy.github.io/internal-audit-timeline/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-audit-dark.svg"><img src="assets/card-audit-light.svg" width="640" alt="지난 지급 21건을 그때 알 수 있던 것으로 다시 나눠, 15건만 내부감사로 보낸다"></picture></a></p>
 
-대리점에 지급하는 판매장려금이 승인 한도를 넘는지 점검하고, 이미 나간 지급은 **그때 회사가 알 수 있었는지**에 따라 다시 판정하는 내부통제 시스템입니다.
+<h1 align="center">판매장려금 지급 내부통제 자동화</h1>
 
-**[데모 열기](https://lilmosy.github.io/internal-audit-timeline/)** · 설치 없이 브라우저에서 같은 판정 엔진이 실행됩니다. 처음 열 때 10초 정도 걸립니다.
+<p align="center"><em>한도 초과는 지급 전에 찾고, 지난 지급은 그때 알 수 있었는지로 다시 판정합니다</em></p>
+
+<p align="center">
+  <a href="https://lilmosy.github.io/internal-audit-timeline/"><img src="assets/btn-demo.svg" height="30" alt="데모 열기"></a>&nbsp;
+  <a href="#실행"><img src="assets/btn-run.svg" height="30" alt="로컬 실행"></a>
+</p>
+
+<p align="center"><sub>설치 없이 브라우저에서 같은 판정 엔진이 실행됩니다. 처음 열 때 10초 정도 걸립니다.</sub></p>
 
 | 항목 | 내용 |
 | --- | --- |
@@ -10,11 +17,6 @@
 | 구분 | 2026 AX 인재전쟁 해커톤 과제(삼일PwC 출제), 참가자 2,916명 중 상위 10% |
 | 역할 | 개인 프로젝트 — 기획·구현 전담 |
 | 성과 | 가상 지급 240건(6개월) 중 한도 초과 26건 모두 식별 · 지난 지급의 내부감사 대상 21건 → 15건 |
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-audit-dark.svg">
-  <img src="assets/card-audit-light.svg" width="640" alt="지난 지급 21건을 그때 알 수 있던 것으로 다시 나눠, 15건만 내부감사로 보낸다">
-</picture>
 
 ---
 
