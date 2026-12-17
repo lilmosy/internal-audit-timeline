@@ -195,7 +195,7 @@ function renderTop() {
     <div class="when"><div class="d">오늘 ${esc(v.today_txt)}</div><div class="pd">${lbA(4)}6월분 지급일 ${esc(v.pay_date_txt)}</div></div>
     <button onclick="advance()" title="시연용: 시스템 날짜를 다음 영업일로">날짜 진행 ▶</button>
     <button class="mockbtn" onclick="mockInput()" title="회사가 요청하지 않았는데 들어오는 입금·신고를 시연용으로 대신 넣음">모의 입금·신고</button>
-    <span class="demo">시연용 공용 화면 · 기록이 섞일 수 있으니 시작 전</span><button class="resetbtn" onclick="reset()">초기화</button></div>`;
+    <span class="demo">시연용 화면 · 가상 데이터</span><button class="resetbtn" onclick="reset()">초기화</button></div>`;
   $("#hero").innerHTML = `<div class="in"><div class="eyebrow">관련 거래처와 판매장려금 지급</div>
     <div class="ht"><h1>장려금 처리실</h1><div class="subtitle">접수에서 지급까지 · 관계가 생긴 때와 회사가 안 때로 가르는 과거 지급 재검토</div></div></div>`;
   const pastOpen = isPastCycle();

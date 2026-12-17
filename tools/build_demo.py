@@ -13,7 +13,7 @@ KEEP = {"boot.js"}
 
 (DOCS / "static").mkdir(parents=True, exist_ok=True)
 for f in (BASE / "ui").iterdir():
-    if f.suffix in (".js", ".css"):
+    if f.suffix in (".js", ".css") and f.stem != "shell":      # 데모는 부서 탭 화면만 쓴다
         shutil.copy(f, DOCS / "static" / f.name)
 
 with zipfile.ZipFile(DOCS / "app.zip", "w", zipfile.ZIP_DEFLATED) as z:
@@ -25,6 +25,7 @@ with zipfile.ZipFile(DOCS / "app.zip", "w", zipfile.ZIP_DEFLATED) as z:
 
 html = (BASE / "ui" / "index.html").read_text(encoding="utf-8").replace("/static/", "static/")
 html = html.replace('<script src="static/app.js">', '<script src="boot.js"></script>\n<script src="static/app.js">')
+html = html.replace('<link rel="stylesheet" href="static/shell.css">\n', "").replace('<script src="static/shell.js"></script>\n', "")
 html = html.replace("불러오는 중…", "처음 여는 중입니다. 판정 엔진을 브라우저로 불러옵니다 (10초 안팎).")
 (DOCS / "index.html").write_text(html, encoding="utf-8")
 (DOCS / ".nojekyll").write_text("")
